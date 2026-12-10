@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Car Service – NM Motors, Attapur</title>
+<meta name="description" content="Book your car service at NM Motors, Attapur, Hyderabad. General service, car wash, AC service, denting & painting. Best price guaranteed.">
+<meta property="og:title" content="Book Your Car Service – NM Motors">
+<meta property="og:description" content="Best Price Guaranteed. Fill your details and get a call back.">
+<style>
+  :root { --bg:#121416; --card:#1D2024; --line:#2C3036; --text:#FFFFFF; --muted:#C9CDD2; --accent:#FFB800; --green:#1FA855; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 18px 40px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .logo { width:48px; height:48px; border-radius:12px; background:var(--accent); color:#121416; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; letter-spacing:.5px; }
+  .brand { font-weight:800; font-size:22px; letter-spacing:1px; }
+  .brand small { display:block; font-weight:600; font-size:12px; letter-spacing:2px; color:var(--muted); }
+  h1 { font-size:28px; line-height:1.15; margin:6px 0 8px; }
+  .badge { display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#121416; font-weight:800; padding:6px 12px; border-radius:999px; font-size:14px; }
+  p.lead { color:var(--muted); margin:12px 0 20px; line-height:1.5; }
+  form, .done { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; }
+  label { display:block; font-weight:700; font-size:15px; margin:0 0 8px; }
+  .req { color:var(--accent); }
+  .field { margin-bottom:18px; }
+  input { width:100%; font-size:17px; padding:14px; border-radius:12px; border:1px solid var(--line); background:#121416; color:var(--text); }
+  input:focus, .opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .phone { display:flex; gap:8px; }
+  .phone span { display:flex; align-items:center; padding:0 12px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:17px; }
+  .opts { display:grid; grid-template-columns: 1fr 1fr; gap:10px; border:0; padding:0; margin:0; }
+  .opt { position:relative; }
+  .opt input { position:absolute; opacity:0; width:1px; height:1px; }
+  .opt span { display:flex; align-items:center; justify-content:center; text-align:center; min-height:64px; padding:10px; border-radius:12px; border:1px solid var(--line); background:#121416; font-weight:700; font-size:15px; line-height:1.25; cursor:pointer; }
+  .opt input:checked + span { border-color:var(--accent); background:rgba(255,184,0,.14); color:var(--accent); }
+  .err { color:#FF8A80; font-size:14px; margin-top:6px; min-height:1em; }
+  button, .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:54px; border:0; border-radius:14px; font-size:18px; font-weight:800; cursor:pointer; text-decoration:none; }
+  .primary { background:var(--accent); color:#121416; }
+  .wa { background:var(--green); color:#fff; }
+  .ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .note { color:var(--muted); font-size:13px; text-align:center; margin-top:10px; line-height:1.4; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+  .info { margin-top:22px; color:var(--muted); font-size:14px; line-height:1.7; }
+  .done { text-align:center; }
+  .done h2 { margin:8px 0; font-size:24px; }
+  .tick { width:64px; height:64px; border-radius:50%; background:var(--green); display:flex; align-items:center; justify-content:center; margin:6px auto 4px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">NM</div>
+    <div class="brand">NM MOTORS<small>CAR SERVICE &amp; REPAIR</small></div>
+  </header>
+
+  <h1>Book your car service</h1>
+  <span class="badge">★ Best Price Guaranteed</span>
+  <p class="lead">Fill in your details and our team will <strong>call you back</strong> shortly.</p>
+
+  <form id="f" novalidate>
+    <div class="field">
+      <label for="phone">Mobile number <span class="req">*</span></label>
+      <div class="phone"><span>+91</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" required></div>
+      <div class="err" id="phoneErr" role="alert"></div>
+    </div>
+
+    <div class="field">
+      <fieldset class="opts" aria-describedby="svcErr">
+        <legend style="font-weight:700;font-size:15px;margin-bottom:8px;grid-column:1/-1">Which service do you need? <span class="req">*</span></legend>
+        <label class="opt"><input type="radio" name="service" value="General Service"><span>🛠️ General Service</span></label>
+        <label class="opt"><input type="radio" name="service" value="Car Wash & Detailing"><span>✨ Car Wash &amp; Detailing</span></label>
+        <label class="opt"><input type="radio" name="service" value="AC Service"><span>❄️ AC Service</span></label>
+        <label class="opt"><input type="radio" name="service" value="Denting & Painting"><span>🎨 Denting &amp; Painting</span></label>
+      </fieldset>
+      <div class="err" id="svcErr" role="alert"></div>
+    </div>
+
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Optional">
+    </div>
+
+    <div class="field">
+      <label for="car">Car model</label>
+      <input id="car" name="car" type="text" placeholder="e.g. Hyundai i20 (optional)">
+    </div>
+
+    <button type="submit" class="primary">📞 Request Call Back</button>
+    <p class="note">WhatsApp will open with your details – just tap <strong>Send</strong>.</p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <div class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>Thank you!</h2>
+    <p class="lead" id="doneText">You will get a call back from NM Motors shortly.</p>
+    <a class="btn wa" id="resend" href="#">Didn't send? Open WhatsApp again</a>
+    <p class="note">Our team calls between 10 AM and 8 PM.</p>
+  </div>
+
+  <div class="row">
+    <a class="btn ghost" href="tel:+919703777721">📞 Call now</a>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Pillar+No+171+Attapur+Hyderabad" target="_blank" rel="noopener">📍 Directions</a>
+  </div>
+
+  <div class="info">
+    📍 Attapur, Pillar No. 171, Behind Pista House, Hyderabad<br>
+    🕙 Open every day, 10 AM – 8 PM<br>
+    🚗 All car brands welcome
+  </div>
+</div>
+
+<script>
+  var BUSINESS_WA = "919703777721";
+  var form = document.getElementById("f");
+  var lastLink = "";
+
+  document.getElementById("phone").addEventListener("input", function (e) {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var phone = document.getElementById("phone").value.trim();
+    var svc = form.querySelector('input[name="service"]:checked');
+    var name = document.getElementById("name").value.trim();
+    var car = document.getElementById("car").value.trim();
+    var ok = true;
+
+    document.getElementById("phoneErr").textContent = "";
+    document.getElementById("svcErr").textContent = "";
+    if (!/^[6-9]\d{9}$/.test(phone)) { document.getElementById("phoneErr").textContent = "Please enter a valid 10-digit mobile number."; ok = false; }
+    if (!svc) { document.getElementById("svcErr").textContent = "Please choose a service."; ok = false; }
+    if (!ok) return;
+
+    var msg = "📅 *Call-back request – NM Motors website*\n" +
+      "Mobile: +91 " + phone + "\n" +
+      "Service: " + svc.value + "\n" +
+      (name ? "Name: " + name + "\n" : "") +
+      (car ? "Car: " + car + "\n" : "") +
+      "Please call me back.";
+    lastLink = "https://wa.me/" + BUSINESS_WA + "?text=" + encodeURIComponent(msg);
+
+    form.hidden = true;
+    document.getElementById("doneText").textContent = "You will get a call back on +91 " + phone + " from NM Motors shortly.";
+    document.getElementById("resend").href = lastLink;
+    document.getElementById("done").hidden = false;
+    window.scrollTo(0, 0);
+    window.location.href = lastLink;
+  });
+</script>
+</body>
+</html>
