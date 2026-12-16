@@ -49,6 +49,9 @@
   .done h2 { margin:8px 0; font-size:24px; }
   .tick { width:64px; height:64px; border-radius:50%; background:var(--green); display:flex; align-items:center; justify-content:center; margin:6px auto 4px; }
   [hidden] { display:none !important; }
+  .dt { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  select { width:100%; box-sizing:border-box; padding:14px; font-size:16px; border-radius:12px; border:1px solid var(--line); background:#121416; color:var(--text); }
+  input[type=date] { color-scheme: dark; }
 
 </style>
 </head>
@@ -79,6 +82,22 @@
         <label class="opt"><input type="radio" name="service" value="Denting & Painting"><span>🎨 Denting &amp; Painting</span></label>
       </fieldset>
       <div class="err" id="svcErr" role="alert"></div>
+    </div>
+
+    <div class="field">
+      <label for="date">Preferred date &amp; time <span class="req">*</span></label>
+      <div class="dt">
+        <input id="date" name="date" type="date" required>
+        <select id="time" name="time" aria-label="Preferred time">
+          <option value="Any time">Any time</option>
+          <option>10 AM – 12 PM</option>
+          <option>12 PM – 2 PM</option>
+          <option>2 PM – 4 PM</option>
+          <option>4 PM – 6 PM</option>
+          <option>6 PM – 8 PM</option>
+        </select>
+      </div>
+      <div class="err" id="dateErr" role="alert"></div>
     </div>
 
     <div class="field">
@@ -116,9 +135,27 @@
 
 <script>
   var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeS5bDS7F9JVbHQ-mCRFyzA_fr6EdcIeKOEjKSGrxV5RsKdsQ/formResponse";
-  var F = { phone: "entry.1342134160", service: "entry.1364874448", name: "entry.1315643888", car: "entry.1651470831" };
+  var F = { phone: "entry.1342134160", service: "entry.1364874448", name: "entry.1315643888", car: "entry.1651470831", when: "entry.688848830" };
   var form = document.getElementById("f");
   var btn = document.getElementById("go");
+
+  (function () {
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var iso = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    var el = document.getElementById("date"); el.min = iso;
+    var m = new Date(d.getTime() + 60 * 86400000);
+    el.max = m.getFullYear() + "-" + pad(m.getMonth() + 1) + "-" + pad(m.getDate());
+  })();
+  [["phone", "phoneErr"], ["date", "dateErr"]].forEach(function (p) {
+    document.getElementById(p[0]).addEventListener("input", function () { document.getElementById(p[1]).textContent = ""; });
+  });
+  form.querySelectorAll('input[name="service"]').forEach(function (r) {
+    r.addEventListener("change", function () { document.getElementById("svcErr").textContent = ""; });
+  });
+  function niceDate(v) {
+    var p = v.split("-"); var dt = new Date(+p[0], +p[1] - 1, +p[2]);
+    return dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  }
 
   document.getElementById("phone").addEventListener("input", function (e) {
     e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
@@ -130,11 +167,14 @@
     var svc = form.querySelector('input[name="service"]:checked');
     var name = document.getElementById("name").value.trim();
     var car = document.getElementById("car").value.trim();
+    var date = document.getElementById("date").value;
+    var time = document.getElementById("time").value;
     var ok = true;
 
-    ["phoneErr", "svcErr", "sendErr"].forEach(function (id) { document.getElementById(id).textContent = ""; });
+    ["phoneErr", "svcErr", "dateErr", "sendErr"].forEach(function (id) { document.getElementById(id).textContent = ""; });
     if (!/^[6-9]\d{9}$/.test(phone)) { document.getElementById("phoneErr").textContent = "Please enter a valid 10-digit mobile number."; ok = false; }
     if (!svc) { document.getElementById("svcErr").textContent = "Please choose a service."; ok = false; }
+    if (!date) { document.getElementById("dateErr").textContent = "Please choose a date."; ok = false; }
     if (!ok) return;
 
     var body = new URLSearchParams();
@@ -142,6 +182,8 @@
     body.append(F.service, svc.value);
     body.append(F.name, name || "-");
     body.append(F.car, car || "-");
+    var when = date ? niceDate(date) + ", " + time : "-";
+    body.append(F.when, when);
 
     btn.disabled = true;
     btn.textContent = "Booking…";
@@ -151,7 +193,7 @@
         document.getElementById("doneText").textContent =
           (name ? "Thank you " + name + "! " : "Thank you! ") +
           "Your " + svc.value + (car ? " for " + car : "") +
-          " is booked. NM Motors will call you on +91 " + phone + " shortly to fix your time.";
+          " is booked for " + when + ". NM Motors will call you on +91 " + phone + " shortly to confirm.";
         document.getElementById("done").hidden = false;
         window.scrollTo(0, 0);
       })
