@@ -7,7 +7,7 @@
 <meta name="description" content="Book your car service at NM Motors, Attapur, Hyderabad. General service, car wash, AC service, denting & painting. Best price guaranteed.">
 <meta property="og:title" content="Book Your Car Service – NM Motors">
 <meta property="og:description" content="Best Price Guaranteed. Fill your details and get a call back.">
-<meta property="og:image" content="https://nmprojectclaude-sys.github.io/nm-motors-booking/poster.jpg">
+<meta property="og:image" content="https://nmprojectclaude-sys.github.io/nm-motors-booking/poster-v2.jpg">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
 <meta property="og:type" content="website">
@@ -61,7 +61,7 @@
 
   <h1>Book your car service</h1>
   <span class="badge">★ Best Price Guaranteed</span>
-  <p class="lead">Fill in your details and our team will <strong>call you back</strong> shortly.</p>
+  <p class="lead">Fill in your details and tap <strong>Confirm Booking</strong>. Our team will call you to fix your slot.</p>
 
   <form id="f" novalidate>
     <div class="field">
@@ -91,15 +91,14 @@
       <input id="car" name="car" type="text" placeholder="e.g. Hyundai i20 (optional)">
     </div>
 
-    <button type="submit" class="primary">📞 Request Call Back</button>
-    <p class="note">WhatsApp will open with your details – just tap <strong>Send</strong>.</p>
+    <button type="submit" class="primary" id="go">✅ Confirm Booking</button>
+    <div class="err" id="sendErr" role="alert"></div>
   </form>
 
   <div class="done" id="done" hidden>
     <div class="tick" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h2>Thank you!</h2>
+    <h2>Booking confirmed!</h2>
     <p class="lead" id="doneText">You will get a call back from NM Motors shortly.</p>
-    <a class="btn wa" id="resend" href="#">Didn't send? Open WhatsApp again</a>
     <p class="note">Our team calls between 10 AM and 8 PM.</p>
   </div>
 
@@ -116,9 +115,10 @@
 </div>
 
 <script>
-  var BUSINESS_WA = "919703777721";
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeS5bDS7F9JVbHQ-mCRFyzA_fr6EdcIeKOEjKSGrxV5RsKdsQ/formResponse";
+  var F = { phone: "entry.1342134160", service: "entry.1364874448", name: "entry.1315643888", car: "entry.1651470831" };
   var form = document.getElementById("f");
-  var lastLink = "";
+  var btn = document.getElementById("go");
 
   document.getElementById("phone").addEventListener("input", function (e) {
     e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
@@ -132,26 +132,34 @@
     var car = document.getElementById("car").value.trim();
     var ok = true;
 
-    document.getElementById("phoneErr").textContent = "";
-    document.getElementById("svcErr").textContent = "";
+    ["phoneErr", "svcErr", "sendErr"].forEach(function (id) { document.getElementById(id).textContent = ""; });
     if (!/^[6-9]\d{9}$/.test(phone)) { document.getElementById("phoneErr").textContent = "Please enter a valid 10-digit mobile number."; ok = false; }
     if (!svc) { document.getElementById("svcErr").textContent = "Please choose a service."; ok = false; }
     if (!ok) return;
 
-    var msg = "📅 *Call-back request – NM Motors website*\n" +
-      "Mobile: +91 " + phone + "\n" +
-      "Service: " + svc.value + "\n" +
-      (name ? "Name: " + name + "\n" : "") +
-      (car ? "Car: " + car + "\n" : "") +
-      "Please call me back.";
-    lastLink = "https://wa.me/" + BUSINESS_WA + "?text=" + encodeURIComponent(msg);
+    var body = new URLSearchParams();
+    body.append(F.phone, "+91 " + phone);
+    body.append(F.service, svc.value);
+    body.append(F.name, name || "-");
+    body.append(F.car, car || "-");
 
-    form.hidden = true;
-    document.getElementById("doneText").textContent = "You will get a call back on +91 " + phone + " from NM Motors shortly.";
-    document.getElementById("resend").href = lastLink;
-    document.getElementById("done").hidden = false;
-    window.scrollTo(0, 0);
-    window.location.href = lastLink;
+    btn.disabled = true;
+    btn.textContent = "Booking…";
+    fetch(FORM_URL, { method: "POST", mode: "no-cors", body: body })
+      .then(function () {
+        form.hidden = true;
+        document.getElementById("doneText").textContent =
+          (name ? "Thank you " + name + "! " : "Thank you! ") +
+          "Your " + svc.value + (car ? " for " + car : "") +
+          " is booked. NM Motors will call you on +91 " + phone + " shortly to fix your time.";
+        document.getElementById("done").hidden = false;
+        window.scrollTo(0, 0);
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = "✅ Confirm Booking";
+        document.getElementById("sendErr").textContent = "No internet connection. Please try again, or tap Call now below.";
+      });
   });
 </script>
 </body>
